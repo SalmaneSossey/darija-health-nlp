@@ -1,0 +1,72 @@
+[
+  {
+    "id": "mawiidi-book",
+    "title": "Mawiidi — prendre un rendez-vous",
+    "url": "https://www.mawiidi.ma/index.php?lang=fr&page=citoyen.Accueil",
+    "passage": "Mawiidi est le portail du ministère pour prendre un rendez-vous dans un hôpital public. En ligne, choisissez la prestation et un créneau, remplissez le formulaire d’identification, puis confirmez la réservation.",
+    "search_terms": "prendre rdv réserver book appointment public hospital en ligne nakhod maw3id sbitar 3omomi ناخد موعد فالسبيطار العمومي حجز موعد مستشفى عمومي"
+  },
+  {
+    "id": "mawiidi-manage",
+    "title": "Mawiidi — gérer un rendez-vous",
+    "url": "https://www.mawiidi.ma/index.php?lang=fr&page=citoyen.Accueil",
+    "passage": "Le portail Mawiidi permet de consulter ou d’annuler un rendez-vous déjà réservé. Pour cela, utilisez la rubrique de gestion des rendez-vous avec le code de la réservation.",
+    "search_terms": "annuler rdv consulter suivre rendez-vous cancel check track appointment code ncancel n annuler maw3id netbe3 code ديال الموعد تتبع إلغاء موعد نلغي موعدي"
+  },
+  {
+    "id": "carte-sanitaire",
+    "title": "Ministère de la Santé — Carte sanitaire",
+    "url": "https://www.sante.gov.ma/EtsSante/Pages/default.aspx",
+    "passage": "La Carte sanitaire du ministère décrit l’offre de soins en 2023 aux niveaux national, régional et provincial. La section provinciale recense notamment des structures publiques et des cliniques privées.",
+    "search_terms": "annuaire liste centres de santé région province répertoire carte sanitaire health facilities map fin nl9a liste dyal lmostachfayat mstachfa فين نلقى لائحة السبيطارات المستشفيات المراكز الصحية الخريطة الصحية فالإقليم"
+  },
+  {
+    "id": "sehati-portal",
+    "title": "Ministère de la Santé — À propos de Sehati",
+    "url": "https://www.sante.gov.ma/Documents/2023/2_Conf%C3%A9rence/Les%20plateformes%20digitale%20du%20minist%C3%A8re.pdf",
+    "passage": "Sehati est le portail d’information et d’éducation à la santé créé par le ministère de la Santé et de la Protection sociale pour le grand public.",
+    "search_terms": "sehati si7ati portail information fiable éducation santé health education website ma3lomat si7iya صحتي التثقيف الصحي معلومات صحية بوابة صحتي"
+  },
+  {
+    "id": "amo-overview",
+    "title": "ACAPS — Assurance Maladie Obligatoire",
+    "url": "https://www.acaps.ma/fr/grand-public/sante/couverture-medicale-de-base-amo",
+    "passage": "L’Assurance Maladie Obligatoire (AMO) est la couverture médicale de base au Maroc. Selon les règles applicables, elle peut rembourser ou prendre en charge tout ou partie des frais de soins liés à la maladie, à la maternité et aux accidents hors accidents du travail.",
+    "search_terms": "c'est quoi AMO définition assurance maladie obligatoire couverture médicale remboursement santé maroc basic health insurance Morocco chno hiya amo ta2min si7i شنو هو أمو التأمين الإجباري عن المرض التغطية الصحية فالمغرب"
+  },
+  {
+    "id": "amo-tadamon",
+    "title": "ACAPS — AMO Tadamon",
+    "url": "https://www.acaps.ma/fr/grand-public/sante/couverture-medicale-de-base-amo",
+    "passage": "L’AMO Tadamon s’adresse aux personnes inscrites au Registre social unifié (RSU) que le système de ciblage reconnaît comme étant dans l’incapacité de payer les cotisations. L’État prend en charge la totalité des cotisations de ce régime.",
+    "search_terms": "amo tadamon taddamon tadamoun ramed solidarité indigents inscription éligibilité registre social unifié rsu contribution state eligibility chkoun ystafed mn tadamon chkoun kaykhless tadamon تضامن أمو تضامن راميد شكون يستافد شروط التسجيل السجل الاجتماعي الموحد"
+  },
+  {
+    "id": "amo-achamil",
+    "title": "ACAPS — AMO Achamil",
+    "url": "https://www.acaps.ma/fr/grand-public/sante/couverture-medicale-de-base-amo",
+    "passage": "L’AMO Achamil vise les personnes sans activité rémunérée ou non rémunérée que le système de ciblage reconnaît comme capables de cotiser. La cotisation mensuelle dépend du score attribué lors de l’inscription au Registre social unifié (RSU).",
+    "search_terms": "amo achamil achamel ach-chamil chamil chamel cotisation mensuelle score ménage contribution monthly capacité de payer chkoun kaykhless l inscription couverture sanitaire أمو الشامل التأمين الإجباري الشامل الأداء الاشتراك الشهري تنقيط السجل الاجتماعي"
+  },
+  {
+    "id": "amo-dispute",
+    "title": "ACAPS — Réclamation auprès d’un organisme de sécurité sociale",
+    "url": "https://www.acaps.ma/fr/grand-public/sante/couverture-medicale-de-base-amo",
+    "passage": "En cas de litige avec votre organisme de sécurité sociale, l’ACAPS recommande de contacter d’abord l’organisme concerné. Si le litige persiste, vous pouvez saisir l’ACAPS, qui examinera la réclamation dans le cadre de ses compétences.",
+    "search_terms": "acaps litige recours contestation réclamation assurance maladie sécurité sociale refus remboursement amo cnss plainte organisme assureur dispute reimbursement denied ta3wid remboursement trfed chkaia cnss ترفض طلب التعويض الاعتراض على قرار رفض التعويض نزاع مع الضمان الاجتماعي نشكي على الصندوق شكاية التأمين هيئة مراقبة التأمينات"
+  },
+  {
+    "id": "amo-plans",
+    "title": "ACAPS — Comparer AMO Tadamon et AMO Achamil",
+    "url": "https://www.acaps.ma/fr/grand-public/sante/couverture-medicale-de-base-amo",
+    "passage": "L’État prend en charge les cotisations des personnes éligibles à l’AMO Tadamon, qui ne peuvent pas les payer. L’AMO Achamil concerne des personnes sans activité et en mesure de cotiser. Dans ce dernier régime, le montant mensuel dépend du score obtenu au Registre social unifié (RSU).",
+    "search_terms": "différence entre les régimes comparaison compare versus lfar9 lfer9 lfare9 bin binathom tadamoun chamil الفرق بين النظامين مقارنة أمو تضامن وأمو الشامل الاختلاف بين تضامن والشامل"
+  },
+  {
+    "id": "chikaya-health",
+    "title": "Chikaya Santé — Déposer ou suivre une réclamation",
+    "url": "https://www.chikayasante.ma/hc/fr",
+    "passage": "Chikaya Santé est le portail du ministère pour les réclamations relatives aux services de santé publics et privés. Le portail permet d’envoyer une nouvelle réclamation, puis de consulter l’état et les réponses de réclamations précédentes.",
+    "search_terms": "chikaya santé chikayasante plainte hôpital clinique déposer signaler suivre réclamation complaint health services chikaya dyal sbitar ndir chikwa nchki fin netbe3 chikaia شكاية صحية فين نشكي على السبيطار تقديم شكاية مستشفى تتبع الشكاية المصحة"
+  }
+]

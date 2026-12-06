@@ -21,6 +21,7 @@ Moroccan patients often describe symptoms in Moroccan Darija, Latin-script Arabi
 - Dictionary-based symptom extraction.
 - Rule-based urgency orientation.
 - FastAPI backend and Streamlit frontend.
+- Sourced public health guidance in Darija, Arabic, and French, with optional cloud generation.
 - Optional native Rust inference engine (PyO3) for the classical SVM, with transparent joblib fallback.
 - Docker Compose for local deployment.
 
@@ -36,6 +37,65 @@ data/raw/medqa_ma -> EDA -> data/processed -> TF-IDF classifier (joblib)
 ```
 
 Reusable data, feature, and model code lives in `src/`. The native Rust inference engine lives in `rust_inference/` (compiled as a Python extension via PyO3). Application code lives in `backend/` and `frontend/`. Generated data, models, and artifacts are ignored by Git.
+
+## Public health guidance with RAG
+
+Ask about Moroccan public health services in Darija, Arabic, or French. The app searches a reviewed collection covering Mawiidi appointments, the ministry’s health facility map and Sehati portal, AMO coverage and disputes from ACAPS, and complaints through Chikaya Santé. Use synthetic questions without personal details. Cloud mode sends the question and the matched public passages to Groq.
+
+```mermaid
+flowchart LR
+    A[Reviewed passages] --> B[Character TF-IDF index]
+    Q[Question] --> C[Normalize and score]
+    B --> C
+    C -->|Weak match| D[Insufficient evidence]
+    C -->|Relevant passages| E{Answer mode}
+    E -->|Source passage| F[Return the top passage]
+    E -->|Cloud answer| G[Groq reasoning model]
+    G --> H[Validate cited passage IDs]
+    H --> I[Return answer and source links]
+```
+
+### Run and test
+
+To use cloud answers, create a [Groq API key](https://console.groq.com/keys) on the free tier. In a Bash shell, load the key without displaying it or putting it in shell history, then launch the app from the project root.
+
+```bash
+read -rsp 'Groq API key: ' GROQ_API_KEY && export GROQ_API_KEY && printf '\n'
+docker compose up --build
+```
+
+Open [Streamlit](http://localhost:8501), select **Public health guidance**, and try `kifach nakhod rdv f sbitar 3omomi?` first in **Source passage** and then in **Cloud answer**. Inspect **Passages retrieved** and follow the citation. You can start the app without a key and use **Source passage**. For a Python-only run, use the [backend](#backend) and [frontend](#frontend) commands and launch the backend from the shell that holds the key. The [interactive API docs](http://localhost:8000/docs) also expose `POST /guidance`.
+
+```bash
+curl -sS http://127.0.0.1:8000/guidance \
+  -H 'Content-Type: application/json' \
+  -d '{"question":"kifach nakhod rdv f sbitar 3omomi?","mode":"generative"}'
+```
+
+The automated tests exercise retrieval, the API, and the cloud response contract using a simulated Groq response. To exercise the live provider, load the key as above and run the second command. That check sends a synthetic appointment question and asserts that the response cites the booking passage.
+
+```bash
+python3 -m pytest -q tests/test_guidance.py
+RUN_LIVE_GROQ_TEST=1 python3 -m pytest -q tests/test_guidance.py -k live_groq
+```
+
+| Try asking | What to inspect |
+| --- | --- |
+| `على شنو كيتحسب الاشتراك الشهري ديال أمو الشامل؟` | Look for AMO Achamil and check whether the answer explains the role of the RSU score. |
+| `bghit nchki 3la service f sbitar` | Chikaya Santé should rank first. Follow the portal link. |
+| `Combien coûte un rendez-vous dans un hôpital public ?` | The booking passage may match. In cloud mode, the model is instructed to abstain when the passage gives no price. |
+| `How do I replace a bicycle chain?` | Weak retrieval should return `insufficient_evidence` without calling the model. |
+
+### Follow one request through the code
+
+1. **Curate the corpus.** Each record in [health_sources.json](backend/app/health_sources.json) contains a short paraphrase, a stable ID, an official URL, and search terms in French, Arabic script, and Arabizi. Booking and cancelling have separate IDs because they answer different questions. To add material, verify the official page, write a short passage per topic, and restart the backend so it rebuilds the cached index.
+2. **Retrieve.** `GuidanceIndex.retrieve` normalizes the question and scores it against the corpus using TF-IDF on character sequences. The backend returns up to three passages that pass the text similarity threshold and individually contain enough of the question’s character sequences. Similarity measures text overlap. In **Source passage** mode, the backend copies the best match verbatim.
+3. **Augment and generate.** `generate_answer` sends the question plus the selected passage texts and IDs to [Groq’s hosted GPT-OSS 20B model](https://console.groq.com/docs/model/openai/gpt-oss-20b). The prompt asks for a response in the question’s language and script, grounded in those passages. With the key set, the model runs on Groq. The source index lives in the backend. [Generation code](backend/app/rag.py)
+4. **Check the result.** Groq returns an `answer` and `source_ids`. The API accepts a nonempty answer only if it cites IDs from `retrieved`, which includes the official URLs and source text. Checking IDs verifies that the cited passages were available to the model. To assess whether an answer is correct, match each claim against the cited passages.
+
+**Présentation en entretien (environ une minute)**
+
+> J’ai intégré un système RAG pour répondre à des questions sur les services de santé au Maroc. J’ai constitué une base de passages à partir de sources officielles. Quand une personne pose une question en darija, en arabe ou en français, le backend utilise TF-IDF sur des groupes de caractères pour retrouver les passages les plus pertinents. Il envoie ensuite la question et ces passages à un modèle hébergé sur Groq, qui rédige une réponse à partir de ce contexte. Le backend vérifie que les références citées correspondent bien aux passages transmis. Dans l’interface, je peux ensuite ouvrir les sources et vérifier si elles appuient les affirmations de la réponse.
 
 ## Dataset
 

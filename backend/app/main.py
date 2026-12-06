@@ -1,11 +1,12 @@
 from __future__ import annotations
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 
 from .model_loader import specialty_model
 from .preprocessing import normalize_text
+from .rag import GenerationUnavailable, answer_guidance
 from .recommendation import DISCLAIMER, build_recommendation
-from .schemas import PredictRequest, PredictResponse
+from .schemas import GuidanceRequest, GuidanceResponse, PredictRequest, PredictResponse
 from .symptom_extractor import extract_symptoms
 from .urgency_rules import classify_urgency
 
@@ -20,6 +21,15 @@ app = FastAPI(
 @app.get("/health")
 def health() -> dict[str, str]:
     return {"status": "ok"}
+
+
+@app.post("/guidance", response_model=GuidanceResponse)
+def guidance(request: GuidanceRequest) -> GuidanceResponse:
+    """Explore sourced public health service information with a synthetic question."""
+    try:
+        return answer_guidance(request)
+    except GenerationUnavailable as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
 
 
 @app.post("/predict", response_model=PredictResponse)

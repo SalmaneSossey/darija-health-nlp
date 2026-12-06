@@ -7,6 +7,7 @@ services:
       - ./models:/app/models
     environment:
       - MODEL_PATH=/app/models/specialty_classifier.joblib
+      - GROQ_API_KEY=${GROQ_API_KEY:-}
 
   frontend:
     build: ./frontend
