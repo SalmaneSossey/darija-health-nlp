@@ -104,6 +104,8 @@ def test_generator_receives_evidence_and_citations_are_checked(
         if provider == "groq":
             assert request.full_url == "https://api.groq.com/openai/v1/chat/completions"
             assert request.get_header("Authorization") == "Bearer test-key"
+            assert request.get_header("User-agent") == "Darija-Health-NLP/0.1.0"
+            assert request.get_header("Accept") == "application/json"
             assert payload["model"] == "openai/gpt-oss-20b"
             assert payload["reasoning_effort"] == "low"
             assert payload["include_reasoning"] is False
@@ -161,7 +163,9 @@ def test_generation_without_credentials_returns_configuration_error(monkeypatch)
     assert "GROQ_API_KEY" in response.json()["detail"]
 
 
-@pytest.mark.parametrize(("status", "detail"), [(429, "rate limit"), (401, "credentials")])
+@pytest.mark.parametrize(
+    ("status", "detail"), [(429, "rate limit"), (401, "credentials"), (403, "HTTP 403")]
+)
 def test_groq_error_returns_service_unavailable(monkeypatch, status, detail):
     def unavailable(request, *, timeout):
         raise HTTPError(request.full_url, status, "provider response", {}, None)
