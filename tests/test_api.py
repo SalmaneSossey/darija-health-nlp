@@ -19,3 +19,12 @@ def test_predict_high_urgency() -> None:
     assert data["predicted_specialty"] == "Cardiology"
     assert data["urgency"] == "high"
     assert "chest_pain" in data["symptoms"]
+
+
+def test_predict_high_urgency_arabic_script_darija() -> None:
+    response = client.post("/predict", json={"message": "عندي ألم قوي فالصدر وما قادرش نتنفس"})
+    assert response.status_code == 200
+    data = response.json()
+    assert data["urgency"] == "high"
+    assert "chest_pain" in data["symptoms"]
+    assert "shortness_of_breath" in data["symptoms"]

@@ -115,7 +115,11 @@ def generate_answer(question: str, sources: list[GuidanceSource]) -> GeneratedAn
     if groq_key:
         provider = "Groq"
         url = GROQ_CHAT_URL
-        headers["Authorization"] = f"Bearer {groq_key}"
+        headers.update(
+            Authorization=f"Bearer {groq_key}",
+            Accept="application/json",
+        )
+        headers["User-Agent"] = "Darija-Health-NLP/0.1.0"
         payload.update(
             model=GROQ_MODEL,
             reasoning_effort="low",
@@ -147,8 +151,10 @@ def generate_answer(question: str, sources: list[GuidanceSource]) -> GeneratedAn
     except HTTPError as exc:
         if exc.code == 429:
             raise GenerationUnavailable(f"{provider} rate limit reached. Try again later.") from exc
-        if exc.code in {401, 403}:
+        if exc.code == 401:
             raise GenerationUnavailable(f"{provider} rejected the backend credentials.") from exc
+        if exc.code == 403:
+            raise GenerationUnavailable(f"{provider} refused the request (HTTP 403).") from exc
         raise GenerationUnavailable(f"{provider} generation is temporarily unavailable.") from exc
     except (URLError, TimeoutError) as exc:
         raise GenerationUnavailable(f"Unable to reach {provider}.") from exc
